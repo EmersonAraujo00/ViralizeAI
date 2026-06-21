@@ -484,11 +484,10 @@ export default async function handler(req, res) {
     }
   }
 
-  // ── POST /api/social/meta-deletion ─────────────────────────
+  // POST /api/social/meta-deletion
   // Meta Data Deletion Callback
   // https://developers.facebook.com/docs/development/create-an-app/app-dashboard/data-deletion-callback
   if (route === 'meta-deletion') {
-    // GET — status check (Meta may ping this URL)
     if (req.method === 'GET') {
       const { id } = req.query;
       return res.status(200).json({
@@ -498,7 +497,6 @@ export default async function handler(req, res) {
           : 'ViralizaAI data deletion endpoint.',
       });
     }
-    // POST — signed_request from Meta when user removes app
     if (req.method === 'POST') {
       const appSecret = process.env.META_APP_SECRET;
       if (!appSecret) return res.status(500).json({ error: 'Server configuration error' });
@@ -524,5 +522,5 @@ export default async function handler(req, res) {
     return res.status(405).end();
   }
 
-  return res.status(404).json({ error: 'Rota social não encontrada' });
+  return res.status(404).json({ error: 'Rota social nao encontrada' });
 }
