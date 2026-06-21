@@ -1,0 +1,81 @@
+# ══════════════════════════════════════════
+# Viralize AI — .gitignore
+# ══════════════════════════════════════════
+
+# ── Variáveis de ambiente (NUNCA commitar!) ──
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# ── Dependências ────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ── Build / gerado ───────────────────────────
+public/index.html
+public/app/
+.vercel/
+dist/
+build/
+out/
+
+# ── Logs ─────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Scripts de deploy local (não commitar) ───
+scripts/dev/
+*.bat
+*.ps1
+*-log.txt
+
+# ── OS / Editor ──────────────────────────────
+.DS_Store
+.DS_Store?
+Thumbs.db
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+
+# ── Testes ───────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Vercel ───────────────────────────────────
+.vercel
+
+# ── O HTML gerado em public/ ─────────────────
+# (é gerado por npm run build a partir do HTML fonte)
+public/
+
+# ── Ferramentas e relatórios de desenvolvimento (não commitar) ──
+auto-deploy.html
+deploy-viralize.html
+viralize-ai-*.html
+check-deploy.js
+deploy-api.js
+deploy-direct.js
+gen-deploy-html.js
+save-keys.js
+save-mp.js
+save-webhook-secret.js
+setup-env.js
+_deploy_manifest.json
+ANALISE_CRITICA.md
+RELATORIO_FINAL*.md
+AUDITORIA_CONSELHO_ESPECIALISTAS.md
+DEPLOY.bat
+DEPLOY2.bat
+DEPLOY-NOW.bat
+DEPLOY-PROMPT.bat
+push_viralize.bat
+fix_push.bat
+viralize-ai-auditoria-critica-2025.html
+viralize-ai-avaliacao.html

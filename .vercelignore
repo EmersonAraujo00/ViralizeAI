@@ -1,0 +1,70 @@
+# .vercelignore — substitui .gitignore para o deploy Vercel
+# Quando presente, este arquivo tem precedencia sobre .gitignore
+
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Variaveis de ambiente (NUNCA enviar ao servidor)
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# Scripts de deploy local (nao precisam ir para o servidor)
+scripts/dev/
+*.bat
+*.ps1
+*-log.txt
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+
+# Arquivos de avaliacao/auditoria (nao precisam ir para producao)
+viralize-ai-avaliacao.html
+viralize-ai-auditoria-critica-2025.html
+viralize-ai-auditoria-lancamento.html
+viralize-ai-relatorio-final.html
+viralize-ai-saas-evolucao-completa.html
+auto-deploy.html
+deploy-viralize.html
+
+# Scripts de deploy e utilitarios que nao devem ir para producao
+check-deploy.js
+deploy-api.js
+deploy-direct.js
+gen-deploy-html.js
+save-keys.js
+save-mp.js
+save-webhook-secret.js
+setup-env.js
+
+# Arquivos de auditoria e relatorios internos
+ANALISE_CRITICA.md
+RELATORIO_*.md
+AUDITORIA_*.md
+
+# Arquivos temporarios de sessao
+.chunk_*
+
+# Arquivos de teste que nao devem ser expostos
+api/auth/test_write.txt
+api/test_delete.tmp
+
+# NOTA: public/app/index.html NAO esta ignorado aqui
+# (diferente do .gitignore) para que o build script funcione corretamente
+
+# ─────────────────────────────────────────────────────────────
+# Rotas individuais substituidas por catch-alls para respeitar
+# o limite de 12 serverless functions do plano Hobby do Vercel.
+# Os arquivos [...path].js em cada subpasta tratam todas as rotas.
+# ─────�

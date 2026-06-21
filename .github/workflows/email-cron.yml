@@ -1,0 +1,35 @@
+name: Email Sequence Cron
+
+on:
+  schedule:
+    # Executa todo dia às 10h UTC (7h BRT)
+    - cron: '0 10 * * *'
+  # Permite disparo manual via GitHub Actions UI
+  workflow_dispatch:
+
+jobs:
+  send-emails:
+    name: Processar sequência de emails D3/D6
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Trigger email sequence endpoint
+        run: |
+          echo "Disparando sequência de emails..."
+          RESPONSE=$(curl -f -s -o /tmp/response.json -w "%{http_code}" \
+            -X POST "${{ secrets.APP_URL }}/api/user/email-sequence" \
+            -H "Authorization: Bearer ${{ secrets.EMAIL_CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --max-time 30)
+
+          echo "HTTP Status: $RESPONSE"
+          echo "Response body:"
+          cat /tmp/response.json || echo "(sem resposta)"
+
+          if [ "$RESPONSE" != "200" ]; then
+            echo "ERRO: endpoint retornou HTTP $RESPONSE"
+            exit 1
+          fi
+
+          echo "Sequência processada com sucesso."
