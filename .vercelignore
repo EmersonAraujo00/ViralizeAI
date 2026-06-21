@@ -67,4 +67,19 @@ api/test_delete.tmp
 # Rotas individuais substituidas por catch-alls para respeitar
 # o limite de 12 serverless functions do plano Hobby do Vercel.
 # Os arquivos [...path].js em cada subpasta tratam todas as rotas.
-# ─────�
+# ─────────────────────────────────────────────────────────────
+api/auth/login.js
+api/auth/register.js
+api/auth/me.js
+api/auth/refresh.js
+api/auth/oauth.js
+api/auth/reset-password.js
+api/auth/update-password.js
+api/generate/caption.js
+api/generate/image.js
+api/generate/hashtags.js
+api/generate/competitor.js
+api/generate/calendar.js
+api/user/profile.js
+api/user/subscription.js
+api/user/usage.js

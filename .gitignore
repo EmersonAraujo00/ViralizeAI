@@ -16,7 +16,6 @@ node_modules/
 
 # ── Build / gerado ───────────────────────────
 public/index.html
-public/app/
 .vercel/
 dist/
 build/
@@ -51,9 +50,11 @@ coverage/
 # ── Vercel ───────────────────────────────────
 .vercel
 
-# ── O HTML gerado em public/ ─────────────────
-# (é gerado por npm run build a partir do HTML fonte)
-public/
+# ── Arquivos temporários em public/ (gerados, não commitar) ──
+public/*.tmp
+public/*.log
+# Nota: public/app/, public/blog/, public/legal/ e assets são commitados
+# para que o Vercel sirva os arquivos via git integration sem build step
 
 # ── Ferramentas e relatórios de desenvolvimento (não commitar) ──
 auto-deploy.html
@@ -75,7 +76,3 @@ DEPLOY.bat
 DEPLOY2.bat
 DEPLOY-NOW.bat
 DEPLOY-PROMPT.bat
-push_viralize.bat
-fix_push.bat
-viralize-ai-auditoria-critica-2025.html
-viralize-ai-avaliacao.html

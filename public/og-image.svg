@@ -1,0 +1,50 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0c29"/>
+      <stop offset="50%" style="stop-color:#1a1040"/>
+      <stop offset="100%" style="stop-color:#0f0c29"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="100" cy="100" r="200" fill="#a855f7" opacity="0.08"/>
+  <circle cx="1100" cy="530" r="250" fill="#ec4899" opacity="0.08"/>
+  <circle cx="600" cy="315" r="400" fill="#6366f1" opacity="0.04"/>
+
+  <!-- Top accent line -->
+  <rect x="80" y="60" width="120" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Logo / Brand -->
+  <text x="80" y="200" font-family="Arial, sans-serif" font-weight="900" font-size="72" fill="white" letter-spacing="-2">Viralize AI</text>
+
+  <!-- Tagline -->
+  <text x="80" y="270" font-family="Arial, sans-serif" font-weight="400" font-size="32" fill="#c084fc">Marketing Automático por IA</text>
+
+  <!-- Divider -->
+  <rect x="80" y="310" width="1040" height="1" fill="#ffffff" opacity="0.1"/>
+
+  <!-- Features row -->
+  <text x="80" y="380" font-family="Arial, sans-serif" font-size="22" fill="#e2e8f0" opacity="0.8">✦  Legendas com IA</text>
+  <text x="380" y="380" font-family="Arial, sans-serif" font-size="22" fill="#e2e8f0" opacity="0.8">✦  Imagens DALL-E</text>
+  <text x="650" y="380" font-family="Arial, sans-serif" font-size="22" fill="#e2e8f0" opacity="0.8">✦  Calendário 30 dias</text>
+
+  <!-- CTA -->
+  <rect x="80" y="430" width="300" height="64" rx="32" fill="url(#accent)"/>
+  <text x="230" y="471" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="white" text-anchor="middle">Trial grátis 7 dias</text>
+
+  <!-- URL -->
+  <text x="80" y="570" font-family="Arial, sans-serif" font-size="20" fill="#94a3b8">viralize-ai.vercel.app</text>
+
+  <!-- Small star decorations -->
+  <text x="1050" y="200" font-size="40" fill="#a855f7" opacity="0.4">✦</text>
+  <text x="1120" y="300" font-size="24" fill="#ec4899" opacity="0.3">✦</text>
+  <text x="980" y="350" font-size="16" fill="#6366f1" opacity="0.4">✦</text>
+</svg>

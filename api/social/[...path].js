@@ -16,14 +16,23 @@ import { cors } from '../_lib/cors.js';
 
 const META_APP_ID     = process.env.META_APP_ID;
 const META_APP_SECRET = process.env.META_APP_SECRET;
-const APP_URL         = process.env.APP_URL || 'https://viralize-ai-fawn.vercel.app';
+const APP_URL         = process.env.APP_URL || 'https://viralize-ai.vercel.app';
 const REDIRECT_URI    = process.env.META_REDIRECT_URI || `${APP_URL}/api/social/callback`;
 const CRON_SECRET     = process.env.CRON_SECRET; // OBRIGATÓRIO — sem fallback hardcoded
-const STATE_SECRET    = process.env.JWT_SECRET  || 'vz-state-secret';
+const STATE_SECRET    = process.env.JWT_SECRET;  // OBRIGATÓRIO — sem fallback hardcoded
 const FB_API          = 'https://graph.facebook.com/v19.0';
+
+// Verificação de arranque — bloqueia se segredos críticos não estiverem configurados
+if (!STATE_SECRET) {
+  console.error('[social] JWT_SECRET não configurado — OAuth desativado por segurança.');
+}
+if (!META_APP_ID || !META_APP_SECRET) {
+  console.error('[social] META_APP_ID/META_APP_SECRET não configurados.');
+}
 
 // ── Helpers de estado OAuth ───────────────────────────────────
 function encodeState(payload) {
+  if (!STATE_SECRET) throw new Error('JWT_SECRET não configurado. Configure a variável de ambiente.');
   const b64 = Buffer.from(JSON.stringify({ ...payload, ts: Date.now() })).toString('base64url');
   const sig  = crypto.createHmac('sha256', STATE_SECRET).update(b64).digest('hex').slice(0, 16);
   return `${b64}.${sig}`;
@@ -510,17 +519,4 @@ export default async function handler(req, res) {
         const expected = createHmac('sha256', appSecret).update(payload).digest();
         if (!timingSafeEqual(sig, expected)) return res.status(400).json({ error: 'Invalid signature' });
         const code = createHash('sha256').update(`${data.user_id}-${Date.now()}`).digest('hex').slice(0, 16);
-        console.log(`[Meta Deletion] userId=${data.user_id} code=${code}`);
-        return res.status(200).json({
-          url: `https://viralize-ai.vercel.app/api/social/meta-deletion?id=${code}`,
-          confirmation_code: code,
-        });
-      } catch (err) {
-        return res.status(400).json({ error: 'Invalid signed_request' });
-      }
-    }
-    return res.status(405).end();
-  }
-
-  return res.status(404).json({ error: 'Rota social nao encontrada' });
-}
+        console.log
