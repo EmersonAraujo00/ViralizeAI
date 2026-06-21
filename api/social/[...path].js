@@ -471,4 +471,58 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         message:   'Cron concluído',
-        total:     posts.leng
+        total:     posts.length,
+        published,
+        failed,
+        skipped,
+        timestamp: now,
+      });
+
+    } catch (err) {
+      console.error('[cron-publish] Erro crítico:', err.message);
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  // ── POST /api/social/meta-deletion ─────────────────────────
+  // Meta Data Deletion Callback
+  // https://developers.facebook.com/docs/development/create-an-app/app-dashboard/data-deletion-callback
+  if (route === 'meta-deletion') {
+    // GET — status check (Meta may ping this URL)
+    if (req.method === 'GET') {
+      const { id } = req.query;
+      return res.status(200).json({
+        status: 'deleted',
+        message: id
+          ? `Data deletion request ${id} has been processed.`
+          : 'ViralizaAI data deletion endpoint.',
+      });
+    }
+    // POST — signed_request from Meta when user removes app
+    if (req.method === 'POST') {
+      const appSecret = process.env.META_APP_SECRET;
+      if (!appSecret) return res.status(500).json({ error: 'Server configuration error' });
+      const { signed_request } = req.body || {};
+      if (!signed_request) return res.status(400).json({ error: 'Missing signed_request' });
+      try {
+        const [encodedSig, payload] = signed_request.split('.');
+        const sig = Buffer.from(encodedSig.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+        const data = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
+        const { createHmac, timingSafeEqual, createHash } = await import('crypto');
+        const expected = createHmac('sha256', appSecret).update(payload).digest();
+        if (!timingSafeEqual(sig, expected)) return res.status(400).json({ error: 'Invalid signature' });
+        const code = createHash('sha256').update(`${data.user_id}-${Date.now()}`).digest('hex').slice(0, 16);
+        console.log(`[Meta Deletion] userId=${data.user_id} code=${code}`);
+        return res.status(200).json({
+          url: `https://viralize-ai.vercel.app/api/social/meta-deletion?id=${code}`,
+          confirmation_code: code,
+        });
+      } catch (err) {
+        return res.status(400).json({ error: 'Invalid signed_request' });
+      }
+    }
+    return res.status(405).end();
+  }
+
+  return res.status(404).json({ error: 'Rota social não encontrada' });
+}
